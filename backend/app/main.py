@@ -13,7 +13,7 @@ from app.db.session import engine
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    # Startup hooks (e.g. ensure MinIO bucket) go here in later steps.
+    # Startup hooks go here in later steps.
     yield
     await engine.dispose()
 

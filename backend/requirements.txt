@@ -23,8 +23,8 @@ bcrypt==4.2.1
 celery[redis]==5.4.0
 redis==5.2.1
 
-# Object storage
-minio==7.2.12
+# File uploads (Cloudinary — no local S3/MinIO)
+cloudinary==1.42.1
 
 # Document parsing
 pymupdf==1.25.1

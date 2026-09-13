@@ -9,8 +9,8 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from app.core.config import get_settings
 from app.db.base import Base
 
-# Import models here so Alembic can detect them for autogenerate.
-# from app.models import candidate, resume, job, match, skill  # noqa: F401
+# Import models so Alembic autogenerate can see metadata.
+from app.models import candidate  # noqa: F401
 
 config = context.config
 settings = get_settings()

@@ -30,12 +30,11 @@ class Settings(BaseSettings):
     # Redis
     redis_url: str
 
-    # MinIO
-    minio_endpoint: str
-    minio_access_key: str
-    minio_secret_key: str
-    minio_bucket: str
-    minio_secure: bool
+    # Cloudinary (resume / file uploads)
+    cloudinary_cloud_name: str
+    cloudinary_api_key: str
+    cloudinary_api_secret: str
+    cloudinary_folder: str
 
     # OpenAI
     openai_api_key: str
