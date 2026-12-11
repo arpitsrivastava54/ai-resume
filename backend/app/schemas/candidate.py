@@ -6,6 +6,8 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from app.enums import ExperienceLevel, WorkMode
 
 
+# Request schemas
+
 class CandidateRegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=72)
@@ -31,6 +33,8 @@ class CandidatePreferencesUpdate(BaseModel):
     full_name: str | None = Field(default=None, min_length=1, max_length=255)
 
 
+# Request schemas
+
 class CandidateResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -47,7 +51,5 @@ class CandidateResponse(BaseModel):
     updated_at: datetime
 
 
-class AuthResponse(BaseModel):
-    access_token: str
-    token_type: str = "bearer"
+class AuthResponse(TokenResponse):
     candidate: CandidateResponse

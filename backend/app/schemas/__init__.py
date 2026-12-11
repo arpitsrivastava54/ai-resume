@@ -6,6 +6,8 @@ from app.schemas.candidate import (
     CandidateResponse,
     TokenResponse,
 )
+from app.schemas.media import MediaListResponse, MediaResponse
+from app.schemas.resume import ResumeCreateRequest, ResumeListResponse, ResumeResponse
 
 __all__ = [
     "AuthResponse",
@@ -14,4 +16,9 @@ __all__ = [
     "CandidateRegisterRequest",
     "CandidateResponse",
     "TokenResponse",
+    "MediaListResponse",
+    "MediaResponse",
+    "ResumeCreateRequest",
+    "ResumeListResponse",
+    "ResumeResponse",
 ]

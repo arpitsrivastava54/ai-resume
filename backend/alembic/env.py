@@ -10,7 +10,7 @@ from app.core.config import get_settings
 from app.db.base import Base
 
 # Import models so Alembic autogenerate can see metadata.
-from app.models import candidate  # noqa: F401
+from app.models import candidate, media, resume  # noqa: F401
 
 config = context.config
 settings = get_settings()

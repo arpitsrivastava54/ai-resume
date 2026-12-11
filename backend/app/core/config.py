@@ -30,11 +30,17 @@ class Settings(BaseSettings):
     # Redis
     redis_url: str
 
-    # Cloudinary (resume / file uploads)
+    # Media storage — provider chosen via MEDIA_STORAGE_PROVIDER
+    media_storage_provider: str = "cloudinary"
+
+    # Cloudinary
     cloudinary_cloud_name: str
     cloudinary_api_key: str
     cloudinary_api_secret: str
     cloudinary_folder: str
+
+    # Upload limits
+    media_max_file_size_mb: int = 5
 
     # OpenAI
     openai_api_key: str
