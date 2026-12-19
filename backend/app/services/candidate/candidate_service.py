@@ -59,6 +59,14 @@ class CandidateService:
             updates["full_name"] = updates["full_name"].strip()
 
         candidate = await self.repo.update(candidate, updates)
+        # Preferences feed provided_by_user — refresh merged profile, then score
+        from app.services.candidate.profile_service import CandidateProfileService
+
+        await CandidateProfileService(self.repo.session).rebuild(candidate_id)
+        await self.repo.session.commit()
+        from app.workers.tasks.resume_tasks import score_candidate_resume_task
+
+        score_candidate_resume_task.delay(str(candidate_id))
         return CandidateResponse.model_validate(candidate)
 
     def _to_auth_response(self, candidate: Candidate) -> AuthResponse:

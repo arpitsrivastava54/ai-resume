@@ -11,6 +11,7 @@ email-validator==2.2.0
 # Database
 sqlalchemy[asyncio]==2.0.36
 asyncpg==0.30.0
+psycopg2-binary==2.9.10
 alembic==1.14.0
 pgvector==0.3.6
 
@@ -21,7 +22,8 @@ bcrypt==4.2.1
 
 # Background jobs
 celery[redis]==5.4.0
-redis==5.2.1
+redis==6.2.0
+packaging>=24.0
 
 # File uploads (Cloudinary — no local S3/MinIO)
 cloudinary==1.42.1

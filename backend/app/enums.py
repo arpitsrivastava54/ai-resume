@@ -38,3 +38,38 @@ class ResumeStatus(str, Enum):
 class ResumeFileType(str, Enum):
     PDF = "pdf"
     DOCX = "docx"
+
+
+# --- Skill knowledge base ---
+
+
+class SkillRelationType(str, Enum):
+    BUILT_ON = "built_on"
+    RELATED_TO = "related_to"
+    SPECIALIZATION_OF = "specialization_of"
+
+
+class SkillMatchType(str, Enum):
+    EXACT = "exact"
+    ALIAS = "alias"
+    FUZZY = "fuzzy"
+    CREATED = "created"
+    UNRESOLVED = "unresolved"
+
+
+# --- Jobs ---
+
+
+class JobStatus(str, Enum):
+    PENDING = "pending"
+    PROCESSING = "processing"
+    READY = "ready"
+    FAILED = "failed"
+
+
+class JobSource(str, Enum):
+    USER_PASTE = "user_paste"
+    ADMIN_IMPORT = "admin_import"
+    JOB_BOARD = "job_board"
+    PARTNER_FEED = "partner_feed"
+    INTERNAL = "internal"

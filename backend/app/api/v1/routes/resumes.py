@@ -3,7 +3,9 @@ from uuid import UUID
 from fastapi import APIRouter, status
 
 from app.core.dependencies import CurrentCandidate, DbSession
+from app.schemas.normalized_resume import NormalizedResumeResponse
 from app.schemas.resume import ResumeCreateRequest, ResumeListResponse, ResumeResponse
+from app.schemas.structured_resume import StructuredResumeResponse
 from app.services.resume.resume_service import ResumeService
 
 router = APIRouter()
@@ -45,6 +47,26 @@ async def get_resume(
     return await service.get_owned(resume_id, current.id)
 
 
+@router.get("/{resume_id}/structured", response_model=StructuredResumeResponse)
+async def get_structured_resume(
+    resume_id: UUID,
+    current: CurrentCandidate,
+    db: DbSession,
+) -> StructuredResumeResponse:
+    service = ResumeService(db)
+    return await service.get_structured(resume_id, current.id)
+
+
+@router.get("/{resume_id}/normalized", response_model=NormalizedResumeResponse)
+async def get_normalized_resume(
+    resume_id: UUID,
+    current: CurrentCandidate,
+    db: DbSession,
+) -> NormalizedResumeResponse:
+    service = ResumeService(db)
+    return await service.get_normalized(resume_id, current.id)
+
+
 @router.post("/{resume_id}/activate", response_model=ResumeResponse)
 async def activate_resume(
     resume_id: UUID,
@@ -53,3 +75,13 @@ async def activate_resume(
 ) -> ResumeResponse:
     service = ResumeService(db)
     return await service.set_active(resume_id, current.id)
+
+
+@router.post("/{resume_id}/reprocess", response_model=ResumeResponse)
+async def reprocess_resume(
+    resume_id: UUID,
+    current: CurrentCandidate,
+    db: DbSession,
+) -> ResumeResponse:
+    service = ResumeService(db)
+    return await service.reprocess(resume_id, current.id)

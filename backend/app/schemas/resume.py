@@ -1,10 +1,13 @@
 from datetime import datetime
+from typing import Any
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.enums import ResumeFileType, ResumeStatus
 from app.schemas.media import MediaResponse
+from app.schemas.normalized_resume import NormalizedResumeResponse
+from app.schemas.structured_resume import StructuredResumeResponse
 
 
 class ResumeCreateRequest(BaseModel):
@@ -22,6 +25,11 @@ class ResumeResponse(BaseModel):
     status: ResumeStatus
     is_active: bool
     error_message: str | None = None
+    raw_text: str | None = None
+    parser_version: str | None = None
+    parse_metadata: dict[str, Any] | None = None
+    structured_resume: StructuredResumeResponse | None = None
+    normalized_resume: NormalizedResumeResponse | None = None
     media: MediaResponse
     created_at: datetime
     updated_at: datetime
